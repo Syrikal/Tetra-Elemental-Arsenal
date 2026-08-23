@@ -44,7 +44,7 @@ public class ElementalArsenal {
 
     private void doClientStuff(final FMLClientSetupEvent event) {
 
-        if (ModList.get().isLoaded("iceandfire") && !ModList.get().isLoaded("dragonslayers_arsenal")) {
+        if (ModList.get().isLoaded("iceandfire") && !ModList.get().isLoaded("dragonslayers_armory")) {
             IFCompatClient.addBars(event);
         }
 
