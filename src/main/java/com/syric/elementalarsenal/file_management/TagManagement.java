@@ -134,14 +134,14 @@ public class TagManagement {
         printMobEffectTagFile("radiant_reduces_strong", new Tag()
                 .addVanillaList("wither", "poison", "blindness", "darkness")
                 .addModdedList("sculkhorde", "sculk_infected")
-                .addModdedList("spore", "mycelium_ef")
+                .addModdedList("spore", "mycelium_ef", "biled")
                 .addModdedList("undergarden", "virulence")
                 .addModdedList("alexscaves", "irradiated"));
 
         printMobEffectTagFile("radiant_reduces", new Tag()
                 .addVanillaList("hunger", "mining_fatigue", "nausea", "slowness", "unluck", "weakness")
                 .addModdedList("sculkhorde", "corroded", "sculk_lure", "rooted", "sculk_fog")
-                .addModdedList("spore", "corrosion", "madness", "marker")
+                .addModdedList("spore", "corrosion", "madness", "marker", "uneasy")
                 .addModdedList("aether", "inebriation")
                 .addModdedList("alexsmobs", "debilitating_sting", "ender_flu", "exsanguination", "fear")
                 .addModdedList("irons_spellbooks", "blight", "slowed")

@@ -123,8 +123,8 @@ dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
 
     //Tetra (requires mutil)
-    implementation fg.deobf("curse.maven:tetra-289712:8087612")
-    implementation fg.deobf("curse.maven:mutil-351914:7772906")
+    implementation fg.deobf("maven.modrinth:tetra:6.17.0")
+    implementation fg.deobf("maven.modrinth:mutil:6.3.0")
 
     //Target Dummy and Damage Numbers for testing
     runtimeOnly fg.deobf("curse.maven:mmmmmmmmmmmm-225738:6860192")
@@ -155,30 +155,30 @@ dependencies {
     runtimeOnly fg.deobf("maven.modrinth:the-undergarden:0.8.14")
     runtimeOnly fg.deobf("maven.modrinth:deeperdarker:1.3.3-forge+1.20.1")
     runtimeOnly fg.deobf("curse.maven:undergarden-tetra-patch-433071:6099871")
-    runtimeOnly fg.deobf("maven.modrinth:sculk-horde:1.20.1-0.11.6")
-    implementation fg.deobf("maven.modrinth:fungal-infectionspore:PbOZOahW")
-    runtimeOnly fg.deobf("maven.modrinth:geckolib:HVdLnQMI")
+    runtimeOnly fg.deobf("maven.modrinth:sculk-horde:1.20.1-0.12.7")
+    implementation fg.deobf("maven.modrinth:fungal-infectionspore:lAV6EKSR")
+    runtimeOnly fg.deobf("maven.modrinth:geckolib:l8N3pwg6")
     runtimeOnly fg.deobf("curse.maven:mofus-broken-constellation-1106143:6377645")
     runtimeOnly fg.deobf("maven.modrinth:alexs-mobs:1.22.9")
-    runtimeOnly fg.deobf("maven.modrinth:citadel:2.6.2")
-    implementation fg.deobf("maven.modrinth:irons-spells-n-spellbooks:1.20.1-3.15.2")
+    implementation fg.deobf("maven.modrinth:citadel:2.6.3")
+    implementation fg.deobf("maven.modrinth:irons-spells-n-spellbooks:1.20.1-3.16.4")
+    runtimeOnly fg.deobf("maven.modrinth:irons-lib:1.20.1-2.4.0")
     runtimeOnly fg.deobf("maven.modrinth:curios:5.14.1+1.20.1")
     runtimeOnly fg.deobf("maven.modrinth:playeranimator:1.0.2-rc1+1.20-forge")
     runtimeOnly fg.deobf("maven.modrinth:alexs-caves:2.0.2")
 
-    implementation fg.deobf("maven.modrinth:iceandfire-ce:Rq1ofgUQ")
+    implementation fg.deobf("maven.modrinth:iceandfire-ce:er2PNtdp")
     implementation fg.deobf("maven.modrinth:uranus:2.2.6-bugfix.2")
     implementation fg.deobf("maven.modrinth:jupiter:2.3.7-1.20.1-forge")
     implementation fg.deobf("maven.modrinth:architectury-api:9.2.14+forge")
 
-    implementation fg.deobf("curse.maven:poison-dragons-ice-fire-addon-1555798:8472768")
+    implementation fg.deobf("curse.maven:poison-dragons-ice-fire-addon-1555798:8773440")
 
-    implementation fg.deobf("curse.maven:to-tweaks-irons-spells-1046916:7424522")
-    runtimeOnly fg.deobf("curse.maven:apothic-attributes-898963:5634071")
-    runtimeOnly fg.deobf("curse.maven:lendercataclysm-551586:6906993")
+    runtimeOnly fg.deobf("curse.maven:to-tweaks-irons-spells-1046916:9588270")
+    runtimeOnly fg.deobf("curse.maven:lendercataclysm-551586:8246047")
     runtimeOnly fg.deobf("curse.maven:placebo-283644:6274231")
-    runtimeOnly fg.deobf("maven.modrinth:lionfish-api:h1YW5QgP")
-
+    runtimeOnly fg.deobf("maven.modrinth:lionfish-api:3.0")
+    runtimeOnly fg.deobf("curse.maven:gtbcs-spelllib-1194714:9943903")
 
     runtimeOnly fg.deobf("maven.modrinth:quark:1.20.1-4.0-462")
     runtimeOnly fg.deobf("maven.modrinth:zeta:1.20.1-1.0-31")

@@ -1,4 +1,4 @@
-package com.syric.elementalarsenal.compat;
+package com.syric.elementalarsenal.client;
 
 import com.syric.elementalarsenal.enums.TEADragonType;
 import com.syric.elementalarsenal.tetra_effects.DragonProtectionStatGetter;

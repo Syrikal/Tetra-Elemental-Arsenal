@@ -36,6 +36,10 @@
     },
     {
       "required" : false,
+      "id" : "spore:uneasy"
+    },
+    {
+      "required" : false,
       "id" : "aether:inebriation"
     },
     {

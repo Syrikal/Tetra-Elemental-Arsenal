@@ -22,7 +22,7 @@ public class DragonProtectionShell {
                 && event.getEntity() instanceof Player
                 && (event.getEntity().getMainHandItem().getItem() instanceof ModularShieldItem
                 || event.getEntity().getOffhandItem().getItem() instanceof  ModularShieldItem)
-                && ModList.get().isLoaded("iceandfire")
+                && (ModList.get().isLoaded("iceandfire") || ModList.get().isLoaded("poison_dragons"))
                 && !ModList.get().isLoaded("dragonslayers_armory")) { //Dragonslayer's Armory handles this on its own
             IFCompat.dragonscaleShieldCheck(event);
         }

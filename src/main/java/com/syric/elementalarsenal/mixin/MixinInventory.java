@@ -20,7 +20,7 @@ public abstract class MixinInventory {
     public Player player;
 
     @WrapOperation(method = "dropAll", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;isEmpty()Z"))
-    private boolean ignoreEchoItems(ItemStack instance, Operation<Boolean> original) {
+    private boolean dontDropEchoItems(ItemStack instance, Operation<Boolean> original) {
         Player player = this.player;
         return original.call(instance) || (player.isDeadOrDying() && ItemIdentificationUtil.isUpgradedItem(instance, UpgradeType.ECHO));
     }

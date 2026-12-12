@@ -1,6 +1,6 @@
 package com.syric.elementalarsenal;
 
-import com.syric.elementalarsenal.compat.IFCompatClient;
+import com.syric.elementalarsenal.client.IFCompatClient;
 import com.syric.elementalarsenal.events.AddArrowTags;
 import com.syric.elementalarsenal.registry.EAItems;
 import com.syric.elementalarsenal.registry.EALootModifiers;

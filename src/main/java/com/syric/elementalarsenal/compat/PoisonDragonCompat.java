@@ -1,12 +1,13 @@
 package com.syric.elementalarsenal.compat;
 
 import com.menoxd.poisondragons.entity.PoisonDragonEntity;
+import com.menoxd.poisondragons.registry.PDDamageTypes;
+import com.syric.elementalarsenal.ElementalArsenal;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.damagesource.DamageTypes;
 
 public class PoisonDragonCompat {
     public static boolean isPoisonDamage(DamageSource source) {
-        return source.is(DamageTypes.MOB_ATTACK) && source.getEntity() instanceof PoisonDragonEntity dragon && dragon.isActuallyBreathingFire();
+        if (source.is(PDDamageTypes.POISON_DRAGON) && source.getEntity() instanceof PoisonDragonEntity dragon1 && dragon1.isActuallyBreathingFire()) ElementalArsenal.LOGGER.debug("Poison dragon damage detected");
+        return source.is(PDDamageTypes.POISON_DRAGON) && source.getEntity() instanceof PoisonDragonEntity dragon && dragon.isActuallyBreathingFire();
     }
-
 }

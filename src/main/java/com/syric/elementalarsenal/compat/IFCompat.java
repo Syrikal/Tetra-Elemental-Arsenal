@@ -1,6 +1,7 @@
 package com.syric.elementalarsenal.compat;
 
 import com.iafenvoy.iceandfire.registry.IafDamageTypes;
+import com.syric.elementalarsenal.ElementalArsenal;
 import com.syric.elementalarsenal.enums.TEADragonType;
 import com.syric.elementalarsenal.tetra_effects.DragonProtectionStatGetter;
 import com.syric.elementalarsenal.tetra_effects.Effects;
@@ -17,19 +18,17 @@ public class IFCompat {
     public static void dragonscaleShieldCheck(LivingHurtEvent event) {
         if ((event.getSource().is(IafDamageTypes.DRAGON_FIRE_TYPE)
                 || event.getSource().is(IafDamageTypes.DRAGON_ICE_TYPE)
-                || event.getSource().is(IafDamageTypes.DRAGON_LIGHTNING_TYPE))
+                || event.getSource().is(IafDamageTypes.DRAGON_LIGHTNING_TYPE)
+                || (ModList.get().isLoaded("poison_dragons") && PoisonDragonCompat.isPoisonDamage(event.getSource())))
                 && event.getEntity() instanceof Player player) {
-            double dragonscale_protection = 0;
 
-            if (event.getEntity().getMainHandItem().getItem() instanceof ModularShieldItem) {
-                dragonscale_protection = getProtectionLevel(player, event.getEntity().getMainHandItem(), event.getSource());
-            }
-            if (event.getEntity().getOffhandItem().getItem() instanceof ModularShieldItem) {
-                dragonscale_protection = Math.max(dragonscale_protection, getProtectionLevel(player, event.getEntity().getOffhandItem(), event.getSource()));
-            }
+            double main_hand_protection = event.getEntity().getMainHandItem().getItem() instanceof ModularShieldItem ? getProtectionLevel(player, event.getEntity().getMainHandItem(), event.getSource()) : 0;
+            double off_hand_protection = event.getEntity().getOffhandItem().getItem() instanceof ModularShieldItem ? getProtectionLevel(player, event.getEntity().getOffhandItem(), event.getSource()) : 0;
+
+            double dragonscale_protection = Math.max(main_hand_protection, off_hand_protection);
 
             if (dragonscale_protection > 0) {
-//                ElementalArsenal.LOGGER.debug("Dragonscale protection reduced damage from {} to {}", event.getAmount(), (event.getAmount() * (1 - dragonscale_protection)));
+                ElementalArsenal.LOGGER.debug("Dragonscale protection reduced damage from {} to {}", event.getAmount(), (event.getAmount() * (1 - dragonscale_protection)));
                 event.setAmount((float) (event.getAmount() * (1 - dragonscale_protection)));
             }
         }
@@ -44,15 +43,9 @@ public class IFCompat {
             } else if (source.is(IafDamageTypes.DRAGON_ICE_TYPE)) {
                 dragonProtectionStatGetter = new DragonProtectionStatGetter(TEADragonType.ICE, Effects.ICE_DRAGON_PROTECTION);
             } else if (source.is(IafDamageTypes.DRAGON_LIGHTNING_TYPE)) {
-                boolean poison = false;
-                if (ModList.get().isLoaded("poison_dragons")) {
-                    if (PoisonDragonCompat.isPoisonDamage(source)) poison = true;
-                }
-                if (poison) {
-                    dragonProtectionStatGetter = new DragonProtectionStatGetter(TEADragonType.POISON, Effects.POISON_DRAGON_PROTECTION);
-                } else {
-                    dragonProtectionStatGetter = new DragonProtectionStatGetter(TEADragonType.LIGHTNING, Effects.LIGHTNING_DRAGON_PROTECTION);
-                }
+                dragonProtectionStatGetter = new DragonProtectionStatGetter(TEADragonType.LIGHTNING, Effects.LIGHTNING_DRAGON_PROTECTION);
+            } else if (ModList.get().isLoaded("poison_dragons") && PoisonDragonCompat.isPoisonDamage(source)) {
+                dragonProtectionStatGetter = new DragonProtectionStatGetter(TEADragonType.POISON, Effects.POISON_DRAGON_PROTECTION);
             }
         }
         if (dragonProtectionStatGetter == null) {
