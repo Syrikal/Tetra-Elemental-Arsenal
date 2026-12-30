@@ -10,7 +10,7 @@ displayName = "${mod_name}" #mandatory
 #updateJSONURL="http://myurl.me/" #optional
 #displayURL="http://example.com/" #optional
 logoFile= "elemental arsenal icon.png" #optional
-credits = "Thanks to Mickelus and Rolfmao, the authors of Tetra and Upgraded Netherite, for their assistance and permission to create this mod." #optional
+credits = "Thanks to Mickelus and Rolfmao, the authors of Tetra and the original Upgraded Netherite mod." #optional
 authors = "${mod_authors}" #optional
 description = '''${mod_description}'''
 
