@@ -14,9 +14,7 @@ public class CommonModEvents {
 
     @SubscribeEvent
     public static void commonSetup(FMLCommonSetupEvent event) {
-        event.enqueueWork(() -> {
-            EAPacketHandler.register();
-        });
+        event.enqueueWork(EAPacketHandler::register);
     }
 
 }

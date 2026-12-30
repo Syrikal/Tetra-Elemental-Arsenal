@@ -2,7 +2,7 @@ package com.syric.elementalarsenal.tetra_effects;
 
 import se.mickelus.tetra.effect.ItemEffect;
 
-public class Effects {
+public class EATetraItemEffects {
 
     public static final ItemEffect gold = ItemEffect.get("elementalarsenal:gold");
     public static final ItemEffect gold_tool = ItemEffect.get("elementalarsenal:gold_tool");

@@ -7,7 +7,6 @@ import com.syric.elementalarsenal.network.S2CArrowTagPacket;
 import com.syric.elementalarsenal.upgrade_types.FeatherUpgrade;
 import com.syric.elementalarsenal.upgrade_types.LightningUpgrade;
 import com.syric.elementalarsenal.util.ItemIdentificationUtil;
-import com.syric.elementalarsenal.util.SendMessageUtil;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -31,7 +30,7 @@ public class AddArrowTags {
 //            if (event.getShooter().level().isClientSide) SendMessageUtil.sendMessage(event.getShooter(), "Triggered arrowLooseEvent");
 
             if (ItemIdentificationUtil.isUpgradedRangedWeapon(bowStack, UpgradeType.GOLD)) {
-                SendMessageUtil.sendMessage(event.getShooter(), "Gold Upgrade");
+//                SendMessageUtil.sendMessage(event.getShooter(), "Gold Upgrade");
                 event.addProjectileRemapper(arrow -> {
                     arrow.addTag("GoldImbuedArrow");
                     return arrow;

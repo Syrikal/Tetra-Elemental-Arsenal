@@ -1,7 +1,7 @@
 package com.syric.elementalarsenal.util;
 
 import com.syric.elementalarsenal.enums.UpgradeType;
-import com.syric.elementalarsenal.tetra_effects.Effects;
+import com.syric.elementalarsenal.tetra_effects.EATetraItemEffects;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ItemStack;
 import se.mickelus.tetra.effect.ItemEffect;
@@ -53,7 +53,7 @@ public class ItemIdentificationUtil {
         if (itemStack.getItem() instanceof ModularBladedItem || itemStack.getItem() instanceof ModularDoubleHeadedItem || itemStack.getItem() instanceof ModularSingleHeadedItem) {
             ModularItem modularItem = (ModularItem) itemStack.getItem();
             EffectData effectData = modularItem.getEffectData(itemStack);
-            List<ItemEffect> validEffects = Arrays.asList(upgradeType.tool, upgradeType.both, Effects.ultimate_tool, Effects.ultimate_both);
+            List<ItemEffect> validEffects = Arrays.asList(upgradeType.tool, upgradeType.both, EATetraItemEffects.ultimate_tool, EATetraItemEffects.ultimate_both);
             return effectData.levelMap.entrySet().stream().anyMatch(entry -> validEffects.contains(entry.getKey()));
         }
         return false;
@@ -72,7 +72,7 @@ public class ItemIdentificationUtil {
         if (itemStack.getItem() instanceof ModularBladedItem || itemStack.getItem() instanceof ModularDoubleHeadedItem || itemStack.getItem() instanceof ModularSingleHeadedItem) {
             ModularItem modularItem = (ModularItem) itemStack.getItem();
             EffectData effectData = modularItem.getEffectData(itemStack);
-            List<ItemEffect> validEffects = Arrays.asList(upgradeType.weapon, upgradeType.both, Effects.ultimate_weapon, Effects.ultimate_both);
+            List<ItemEffect> validEffects = Arrays.asList(upgradeType.weapon, upgradeType.both, EATetraItemEffects.ultimate_weapon, EATetraItemEffects.ultimate_both);
 //            ElementalArsenal.LOGGER.debug("Valid effects: ");
 //            validEffects.stream().forEach(x -> ElementalArsenal.LOGGER.debug(x.getKey()));
 //            ElementalArsenal.LOGGER.debug("Testing item effects...");
@@ -95,7 +95,7 @@ public class ItemIdentificationUtil {
         if (itemStack.getItem() instanceof ModularBowItem || itemStack.getItem() instanceof AbstractModularCrossbowItem) {
             ModularItem modularItem = (ModularItem) itemStack.getItem();
             EffectData effectData = modularItem.getEffectData(itemStack);
-            List<ItemEffect> validEffects = Arrays.asList(upgradeType.base, Effects.ultimate);
+            List<ItemEffect> validEffects = Arrays.asList(upgradeType.base, EATetraItemEffects.ultimate);
             return effectData.levelMap.entrySet().stream().anyMatch(entry -> validEffects.contains(entry.getKey()));
         }
         return false;
@@ -107,7 +107,7 @@ public class ItemIdentificationUtil {
         }
         if (itemStack.getItem() instanceof ModularShieldItem modularItem) {
             EffectData effectData = modularItem.getEffectData(itemStack);
-            List<ItemEffect> validEffects = Arrays.asList(upgradeType.base, Effects.ultimate);
+            List<ItemEffect> validEffects = Arrays.asList(upgradeType.base, EATetraItemEffects.ultimate);
             return effectData.levelMap.entrySet().stream().anyMatch(entry -> validEffects.contains(entry.getKey()));
         }
         return false;

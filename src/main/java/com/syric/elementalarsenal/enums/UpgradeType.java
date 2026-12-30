@@ -1,26 +1,26 @@
 package com.syric.elementalarsenal.enums;
 
-import com.syric.elementalarsenal.tetra_effects.Effects;
+import com.syric.elementalarsenal.tetra_effects.EATetraItemEffects;
 import se.mickelus.tetra.effect.ItemEffect;
 
 public enum UpgradeType {
-    CORRUPT("corrupt", Effects.corrupt, Effects.corrupt_tool, Effects.corrupt_weapon, Effects.corrupt_both, "blood"),
-    ECHO("echo", Effects.echo, Effects.echo_tool, Effects.echo_weapon, Effects.echo_both, "eldritch"),
-    ENDER("ender", Effects.ender, Effects.ender_tool, Effects.ender_weapon, Effects.ender_both, "ender"),
-    FEATHER("feather", Effects.feather, Effects.feather_tool, Effects.feather_weapon, Effects.feather_both, "evocation"),
-    FIRE("fire", Effects.fire, Effects.fire_tool, Effects.fire_weapon, Effects.fire_both, "fire"),
-    FROST("frost", Effects.frost, Effects.frost_tool, Effects.frost_weapon, Effects.frost_both, "ice"),
-    LIGHTNING("lightning", Effects.lightning, Effects.lightning_tool, Effects.lightning_weapon, Effects.lightning_both, "lightning"),
-    GOLD("gold", Effects.gold, Effects.gold_tool, Effects.gold_weapon, Effects.gold_both, "evocation"),
-    PHANTOM("phantom", Effects.phantom, Effects.phantom_tool, Effects.phantom_weapon, Effects.phantom_both, "evocation"),
-    POISON("poison", Effects.poison, Effects.poison_tool, Effects.poison_weapon, Effects.poison_both, "nature"),
-    RADIANT("radiant", Effects.radiant, Effects.radiant_tool, Effects.radiant_weapon, Effects.radiant_both, "holy"),
-    WATER("water", Effects.water, Effects.water_tool, Effects.water_weapon, Effects.water_both, "aqua"),
-    WITHER("wither", Effects.wither, Effects.wither_tool, Effects.wither_weapon, Effects.wither_both, "blood"),
-    ULTIMATE("ultimate", Effects.ultimate, Effects.ultimate_tool, Effects.ultimate_weapon, Effects.ultimate_both, ""),
-    AETHERIC("aetheric", Effects.aetheric, Effects.aetheric_tool, Effects.aetheric_weapon, Effects.aetheric_both, "lightning"),
-    FORGOTTEN("forgotten", Effects.forgotten, Effects.forgotten_tool, Effects.forgotten_weapon, Effects.forgotten_both, "nature"),
-    ARCANE("arcane", Effects.arcane, Effects.arcane_tool, Effects.arcane_weapon, Effects.arcane_both, "arcane");
+    CORRUPT("corrupt", EATetraItemEffects.corrupt, EATetraItemEffects.corrupt_tool, EATetraItemEffects.corrupt_weapon, EATetraItemEffects.corrupt_both, "blood"),
+    ECHO("echo", EATetraItemEffects.echo, EATetraItemEffects.echo_tool, EATetraItemEffects.echo_weapon, EATetraItemEffects.echo_both, "eldritch"),
+    ENDER("ender", EATetraItemEffects.ender, EATetraItemEffects.ender_tool, EATetraItemEffects.ender_weapon, EATetraItemEffects.ender_both, "ender"),
+    FEATHER("feather", EATetraItemEffects.feather, EATetraItemEffects.feather_tool, EATetraItemEffects.feather_weapon, EATetraItemEffects.feather_both, "evocation"),
+    FIRE("fire", EATetraItemEffects.fire, EATetraItemEffects.fire_tool, EATetraItemEffects.fire_weapon, EATetraItemEffects.fire_both, "fire"),
+    FROST("frost", EATetraItemEffects.frost, EATetraItemEffects.frost_tool, EATetraItemEffects.frost_weapon, EATetraItemEffects.frost_both, "ice"),
+    LIGHTNING("lightning", EATetraItemEffects.lightning, EATetraItemEffects.lightning_tool, EATetraItemEffects.lightning_weapon, EATetraItemEffects.lightning_both, "lightning"),
+    GOLD("gold", EATetraItemEffects.gold, EATetraItemEffects.gold_tool, EATetraItemEffects.gold_weapon, EATetraItemEffects.gold_both, "evocation"),
+    PHANTOM("phantom", EATetraItemEffects.phantom, EATetraItemEffects.phantom_tool, EATetraItemEffects.phantom_weapon, EATetraItemEffects.phantom_both, "evocation"),
+    POISON("poison", EATetraItemEffects.poison, EATetraItemEffects.poison_tool, EATetraItemEffects.poison_weapon, EATetraItemEffects.poison_both, "nature"),
+    RADIANT("radiant", EATetraItemEffects.radiant, EATetraItemEffects.radiant_tool, EATetraItemEffects.radiant_weapon, EATetraItemEffects.radiant_both, "holy"),
+    WATER("water", EATetraItemEffects.water, EATetraItemEffects.water_tool, EATetraItemEffects.water_weapon, EATetraItemEffects.water_both, "aqua"),
+    WITHER("wither", EATetraItemEffects.wither, EATetraItemEffects.wither_tool, EATetraItemEffects.wither_weapon, EATetraItemEffects.wither_both, "blood"),
+    ULTIMATE("ultimate", EATetraItemEffects.ultimate, EATetraItemEffects.ultimate_tool, EATetraItemEffects.ultimate_weapon, EATetraItemEffects.ultimate_both, ""),
+    AETHERIC("aetheric", EATetraItemEffects.aetheric, EATetraItemEffects.aetheric_tool, EATetraItemEffects.aetheric_weapon, EATetraItemEffects.aetheric_both, "lightning"),
+    FORGOTTEN("forgotten", EATetraItemEffects.forgotten, EATetraItemEffects.forgotten_tool, EATetraItemEffects.forgotten_weapon, EATetraItemEffects.forgotten_both, "nature"),
+    ARCANE("arcane", EATetraItemEffects.arcane, EATetraItemEffects.arcane_tool, EATetraItemEffects.arcane_weapon, EATetraItemEffects.arcane_both, "arcane");
 
     public final String name;
     public final ItemEffect base;

@@ -1,10 +1,13 @@
 package com.syric.elementalarsenal.client;
 
+import com.syric.elementalarsenal.ElementalArsenal;
 import com.syric.elementalarsenal.enums.TEADragonType;
 import com.syric.elementalarsenal.tetra_effects.DragonProtectionStatGetter;
-import com.syric.elementalarsenal.tetra_effects.Effects;
+import com.syric.elementalarsenal.tetra_effects.EATetraItemEffects;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.api.distmarker.OnlyIn;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.ModList;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import se.mickelus.tetra.blocks.workbench.gui.WorkbenchStatsGui;
 import se.mickelus.tetra.effect.ItemEffect;
@@ -14,14 +17,20 @@ import se.mickelus.tetra.gui.stats.getter.LabelGetterBasic;
 import se.mickelus.tetra.gui.stats.getter.TooltipGetterPercentage;
 import se.mickelus.tetra.items.modular.impl.holo.gui.craft.HoloStatsGui;
 
-@OnlyIn(Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = ElementalArsenal.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class IFCompatClient {
 
+    @SubscribeEvent
     public static void addBars(FMLClientSetupEvent event) {
-        handleBars(TEADragonType.FIRE, "fire", Effects.FIRE_DRAGON_PROTECTION);
-        handleBars(TEADragonType.ICE, "ice", Effects.ICE_DRAGON_PROTECTION);
-        handleBars(TEADragonType.LIGHTNING, "lightning", Effects.LIGHTNING_DRAGON_PROTECTION);
-        handleBars(TEADragonType.POISON, "poison", Effects.POISON_DRAGON_PROTECTION);
+        if (ModList.get().isLoaded("dragonslayers_armory")) return;
+        if (ModList.get().isLoaded("iceandfire")) {
+            handleBars(TEADragonType.FIRE, "fire", EATetraItemEffects.FIRE_DRAGON_PROTECTION);
+            handleBars(TEADragonType.ICE, "ice", EATetraItemEffects.ICE_DRAGON_PROTECTION);
+            handleBars(TEADragonType.LIGHTNING, "lightning", EATetraItemEffects.LIGHTNING_DRAGON_PROTECTION);
+        }
+        if (ModList.get().isLoaded("poison_dragons")) {
+            handleBars(TEADragonType.POISON, "poison", EATetraItemEffects.POISON_DRAGON_PROTECTION);
+        }
     }
 
     private static void handleBars(TEADragonType type, String type_name, ItemEffect effect) {
